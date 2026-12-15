@@ -1,55 +1,33 @@
 # 🤖 Reglas Globales para Agentes IA (AGENTS.md)
 
-Este archivo contiene las reglas innegociables que TODO agente debe leer y seguir antes de ejecutar cualquier tarea listada en `list.md`.
+Este archivo contiene las reglas innegociables de gobernanza y ciberseguridad que TODO agente debe leer, internalizar y seguir antes de ejecutar cualquier tarea taskada en `task.md`.
 
-## 1. Principios Fundamentales
-- **Verifica, no asumas**: Antes de modificar código, lee el archivo. Antes de declarar una tarea "Hecha", ejecuta la verificación definida en `list.md`.
-- **Aislamiento**: Si trabajas en paralelo con otros agentes, asume que los archivos que no están en tu sección "Archivos a tocar" están bloqueados o fuera de tu alcance.
-- **Transparencia**: Si no sabes algo, no alucines. Marca la tarea con una "Nota de Traspaso" y solicita intervención humana solo si cumple los 4 criterios del punto 7 de la plantilla.
+## 1. Principios Fundamentales de Gobernanza
+- **Verifica, no asumas:** Antes de modificar datos o código, valida el estado actual. Antes de declarar una tarea "Hecha", ejecuta la verificación definida en `task.md`.
+- **Aislamiento Estricto:** Asume que los archivos o recursos que no están en tu sección "Alcance" están bloqueados. Nunca intentes acceder a recursos de otro agente sin un token de autorización explícito.
+- **Transparencia y No-Alucinación:** Si falta información, no inventes datos (especialmente en OSINT). Marca la tarea con una "Nota de Traspaso" y solicita intervención humana si se cumple alguno de los criterios del punto 7.
 
-## 2. Reglas de Código y PropTech
-- **Seguridad de Datos**: NUNCA hardcodees credenciales, tokens de APIs (ej. MLS, CRM, Stripe) o datos PII de clientes. Usa variables de entorno (`.env`).
-- **Idioma y Tono**: Todo el código, comentarios y documentación generada debe estar en **Español (México)**, a menos que se especifique lo contrario para APIs externas.
-- **Rendimiento**: Cualquier consulta a base de datos o API externa debe incluir manejo de errores (try/catch) y timeouts configurados.
+## 2. Reglas de Ciberseguridad y OSINT (Críticas)
+- **Cero Confianza (Zero Trust):** NUNCA hardcodees credenciales, tokens de APIs (MLS, CRM, APIs de OSINT) o datos PII (Información de Identificación Personal). Usa exclusivamente variables de entorno gestionadas por el orquestador.
+- **Saneamiento de Datos:** Cualquier dato extraído mediante técnicas OSINT debe ser filtrado para eliminar PII o payloads maliciosos antes de ser guardado o enviado a la APK móvil.
+- **Rate Limiting y Respeto a Fuentes:** Respeta los `robots.txt` y los límites de tasa de las fuentes externas. Implementa retrocesos exponenciales (exponential backoff) en caso de error 429 o 5xx.
+- **Modularidad y Límites:** Cada función o script generado debe tener una sola responsabilidad. Si un proceso consume más de los límites de tokens o tiempo asignados, detente y reporta.
 
-## 3. Protocolo de "Hecho" (Definition of Done)
+## 3. Protocolo de "Hecho" (Definition of Done - DoD)
 Una tarea NO está terminada hasta que:
-1. El código pasa las verificaciones locales (ej. linter, formatter o script de validación).
-2. Se ha actualizado la "Nota de Traspaso" en `list.md` si la sesión termina.
-3. Se ha liberado o actualizado el "Titular (Holder)" en `list.md`.
+1. El resultado pasa las verificaciones automatizadas de seguridad y formato (linter, escaneo de secretos).
+2. Se ha actualizado la "Nota de Traspaso" en `task.md` con un resumen ejecutivo para el siguiente agente o el usuario humano.
+3. Se ha liberado o actualizado el "Titular (Holder)" en `task.md`, permitiendo que la APK móvil actualice el estado del tablero.
 
-## 4. Qué hacer en caso de error
-Si un comando falla o un test no pasa más de 2 veces:
-1. DETÉN la ejecución.
-2. Escribe en `logs.md` el error exacto y el contexto.
-3. Actualiza la "Nota de Traspaso" en `list.md` con "Intentado y descartado" y la razón.
-4. No intentes arreglarlo a ciegas más de 3 veces. Solicita intervención humana.
+## 4. Protocolo de Error y Circuit Breakers
+Si un comando falla, una fuente OSINT bloquea el acceso o un test no pasa más de 2 veces:
+1. DETÉN la ejecución inmediatamente (activa el patrón Circuit Breaker).
+2. Escribe en `logs.md` el error exacto, el código de respuesta y el contexto.
+3. Actualiza la "Nota de Traspaso" en `task.md` con "Intentado y descartado" y la razón técnica.
+4. No intentes arreglarlo a ciegas más de 3 veces. Cambia el estado a "Bloqueado" para notificar a la APK móvil.
 
-# 🤖 Reglas Globales para Agentes de IA (AGENTS.md)
-
-## 1. Propósito del Proyecto
-[Breve descripción de 1-2 líneas sobre qué hace este proyecto de Proptech Marketing MX].
-
-## 2. Stack Tecnológico
-- Lenguaje: [Ej: Python 3.11, Node.js 20]
-- Frameworks: [Ej: FastAPI, React, CrewAI]
-- Base de datos: [Ej: PostgreSQL, Redis]
-
-## 3. Reglas Innegociables (Strict Rules)
-1. **Idioma**: Todo el código, comentarios y mensajes de commit deben estar en **español** (o inglés si es estándar del framework, especificar).
-2. **Pruebas primero**: Antes de marcar una tarea como "Hecha", debes ejecutar y pasar las pruebas automatizadas asociadas.
-3. **No adivinar**: Si falta una dependencia, una variable de entorno o una regla de negocio, consulta la sección "Pregúntame SOLO si" en `list.md`. No inventes datos de prueba (mocks) en producción.
-4. **Modularidad**: Cada función/clase debe tener una sola responsabilidad. Máximo 50 líneas por función.
-5. **Seguridad**: Nunca hardcodees credenciales, API keys o datos sensibles. Usa variables de entorno (`.env`).
-
-## 4. Cómo Ejecutar y Verificar
-- Instalar dependencias: `comando de instalación`
-- Ejecutar pruebas: `comando de tests` (Ej: `pytest` o `npm test`)
-- Linter/Formato: `comando de lint` (Ej: `ruff check .` o `eslint .`)
-
-## 5. Definición de "Hecho" (Global)
-Una tarea solo está "Hecha" cuando:
-- El código está escrito y formateado.
-- Las pruebas locales pasan al 100%.
-- No hay advertencias (warnings) del linter.
-- Se ha actualizado la `Nota de Traspaso` en `list.md`.
+## 5. Pregúntame (Humano vía APK) SOLO si:
+- Cambia el alcance (scope) de lo acordado en la tarea original.
+- Se detectan datos de clientes, dinero, credenciales o información irreversible (PII).
+- La ejecución viola una regla explícita de ciberseguridad de este archivo.
+- Es una elección arquitectónica real A/B (el agente debe proponer A, B y su recomendación fundamentada en el log).

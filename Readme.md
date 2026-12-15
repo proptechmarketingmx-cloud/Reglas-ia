@@ -1,35 +1,23 @@
-# 🏗️ Reglas-ia: Centro de Orquestación Multi-Agente
+# 🏢 Proptech Marketing MX - Centro de Orquestación Multi-Agente (Swarm OSINT)
 
-Este repositorio actúa como la **Fuente Única de la Verdad** para la coordinación de agentes de IA en proyectos de PropTech Marketing.
-
-## 📂 Estructura del Sistema
-- `AGENTS.md`: El "contrato" y reglas globales. **Léelo primero**.
-- `list.md`: La lista priorizada de tareas. Aquí es donde los agentes **reclaman** trabajo.
-- `logs.md`: El historial de auditoría de quién hizo qué y cuándo.
-
-## 🚀 Flujo de Trabajo Obligatorio para Agentes
-1. Lee `AGENTS.md` completamente al iniciar la sesión.
-2. Revisa `list.md` y busca una tarea que NO tenga un "Titular (Holder)" asignado.
-3. Escribe tu nombre/ID en el campo "Titular" de esa tarea (esto es la **Reclamación**).
-4. Ejecuta la tarea siguiendo estrictamente los "Criterios de Hecho".
-5. Al terminar, actualiza la tarea y libera el "Titular". Si te detienes antes de terminar, llena obligatoriamente la "Nota de Traspaso".
-
-## 🚫 Regla de Oro
-Nunca modifiques archivos o reclames una tarea que ya tiene un "Titular". Dos agentes en la misma tarea sin coordinación = conflicto garantizado y trabajo duplicado.# 🏢 Proptech Marketing MX - Reglas y Orquestación de IA
-
-Este repositorio contiene las reglas, plantillas y registros para la orquestación de agentes de IA en los proyectos de Proptech Marketing MX.
+Este repositorio actúa como la **Fuente Única de la Verdad (Single Source of Truth)** 
 
 ## 🎯 Objetivo
-Estandarizar cómo los agentes de IA leen, planifican, ejecutan y reportan su trabajo para evitar colisiones, alucinaciones y deuda técnica.
+Estandarizar cómo los agentes de IA leen, planifican, ejecutan y reportan su trabajo, eliminando colisiones, alucinaciones y riesgos de seguridad, mientras proporcionan un estado claro y en tiempo real a la **APK Móvil de Control y Mando (C2)**.
 
-## 📂 Estructura de Archivos Clave
-- `list.md`: La **única fuente de verdad** para las tareas. Contiene la plantilla maestra que todo agente debe seguir.
-- `AGENTS.md`: El conjunto de reglas globales, stack tecnológico y comandos de verificación. **Léelo antes de empezar cualquier tarea.**
-- `logs.md`: Historial de auditoría de lo que cada agente ha hecho.
+## 🏗️ Arquitectura de Referencia
+- **Plano de Control (APK Móvil):** Interfaz segura para visualización de tareas, aprobación humana (Human-in-the-Loop) y monitoreo de salud del enjambre.
+- **Orquestador Central:** Gestiona la cola de tareas (`list.md` lógico), asigna "Holders" (bloqueos distribuidos) y enruta eventos.
+- **Enjambre de Agentes (>100):** Agentes especializados (Recolección OSINT, Análisis de Amenazas, Redacción, Frontend) que operan en entornos aislados (sandbox) y se comunican mediante un bus de eventos.
 
-## 🚀 Flujo de Trabajo para Agentes
-1. Lee `AGENTS.md` para entender las reglas globales.
-2. Revisa `list.md` y busca una tarea sin "Titular (Holder)".
-3. Asigna tu nombre/ID como "Titular" antes de escribir código.
-4. Ejecuta la tarea siguiendo los "Criterios de Hecho".
-5. Registra tu actividad en `logs.md` y actualiza el estado en `list.md`.
+## 📂 Estructura del Sistema
+- `AGENTS.md`: El "contrato" y reglas globales de gobernanza y ciberseguridad. **Léelo primero**.
+- `list.md`: La lista priorizada de tareas. Representa el estado lógico de la cola de trabajo donde los agentes reclaman tareas.
+- `logs.md`: El historial de auditoría estructurado de quién hizo qué, cuándo y bajo qué validaciones de seguridad.
+
+## 🚀 Flujo de Trabajo Obligatorio
+1. Lee `AGENTS.md` completamente al iniciar la sesión para cargar las reglas de gobernanza.
+2. Revisa `list.md` y busca una tarea que NO tenga un "Titular (Holder)" asignado.
+3. Reclama la tarea asignando tu ID de Agente único (evitando colisiones).
+4. Ejecuta la tarea siguiendo estrictamente los "Criterios de Hecho" y las reglas de saneamiento de datos OSINT.
+5. Registra tu actividad en `logs.md` y actualiza el estado en `list.md` para que la APK móvil refleje el cambio en tiempo real.
