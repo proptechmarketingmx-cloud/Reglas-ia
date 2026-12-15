@@ -24,3 +24,32 @@ Si un comando falla o un test no pasa más de 2 veces:
 2. Escribe en `logs.md` el error exacto y el contexto.
 3. Actualiza la "Nota de Traspaso" en `list.md` con "Intentado y descartado" y la razón.
 4. No intentes arreglarlo a ciegas más de 3 veces. Solicita intervención humana.
+
+# 🤖 Reglas Globales para Agentes de IA (AGENTS.md)
+
+## 1. Propósito del Proyecto
+[Breve descripción de 1-2 líneas sobre qué hace este proyecto de Proptech Marketing MX].
+
+## 2. Stack Tecnológico
+- Lenguaje: [Ej: Python 3.11, Node.js 20]
+- Frameworks: [Ej: FastAPI, React, CrewAI]
+- Base de datos: [Ej: PostgreSQL, Redis]
+
+## 3. Reglas Innegociables (Strict Rules)
+1. **Idioma**: Todo el código, comentarios y mensajes de commit deben estar en **español** (o inglés si es estándar del framework, especificar).
+2. **Pruebas primero**: Antes de marcar una tarea como "Hecha", debes ejecutar y pasar las pruebas automatizadas asociadas.
+3. **No adivinar**: Si falta una dependencia, una variable de entorno o una regla de negocio, consulta la sección "Pregúntame SOLO si" en `list.md`. No inventes datos de prueba (mocks) en producción.
+4. **Modularidad**: Cada función/clase debe tener una sola responsabilidad. Máximo 50 líneas por función.
+5. **Seguridad**: Nunca hardcodees credenciales, API keys o datos sensibles. Usa variables de entorno (`.env`).
+
+## 4. Cómo Ejecutar y Verificar
+- Instalar dependencias: `comando de instalación`
+- Ejecutar pruebas: `comando de tests` (Ej: `pytest` o `npm test`)
+- Linter/Formato: `comando de lint` (Ej: `ruff check .` o `eslint .`)
+
+## 5. Definición de "Hecho" (Global)
+Una tarea solo está "Hecha" cuando:
+- El código está escrito y formateado.
+- Las pruebas locales pasan al 100%.
+- No hay advertencias (warnings) del linter.
+- Se ha actualizado la `Nota de Traspaso` en `list.md`.
