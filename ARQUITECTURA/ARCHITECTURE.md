@@ -1,0 +1,65 @@
+# 🏗️ Arquitectura del Sistema Multi-Agente (`ARCHITECTURE.md`)
+
+Describe la arquitectura lógica, componentes, flujo de datos y mecanismos de sincronización del ecosistema de orquestación mobile de **Proptech Marketing MX**.
+
+---
+
+## 1. Visión General de Capas
+
+El sistema opera bajo el patrón **Fuente Única de la Verdad (SSOT) basada en repositorio** acoplada a un **Plano de Control Móvil (APK C2)**:
+
+```text
++-------------------------------------------------------------------+
+|                   PLANO DE CONTROL HUMANO (APK C2)                |
+|  [Tablero Tareas]  [Aprobaciones HITL]  [Auditoría]  [Alertas]    |
++---------------------------------+---------------------------------+
+                                  ^  |
+         Eventos JSON (Push/WS)   |  |  Comandos firmados (Aprobar/Rechazar)
+                                  |  v
++---------------------------------+---------------------------------+
+|                      ORQUESTADOR CENTRAL                          |
+|  - Gestión de Cola y Holders (Locks distribuidos)                 |
+|  - Enrutador de Eventos (EVENTS_SCHEMA.md)                        |
+|  - Monitor de Costos & Circuit Breakers                           |
++---------------------------------+---------------------------------+
+                                  ^  |
+         Lectura/Escritura Git    |  |  Asignación de Alcance
+                                  |  v
++---------------------------------+---------------------------------+
+|                 REPOSITORIO SSOT (Reglas-ia + Código)             |
+|  - AGENTS.md / GOBERNANZA / REGISTROS                             |
+|  - task.md / list.md (Cola de estado)                             |
+|  - logs.md (Línea de tiempo inmutable de auditoría)               |
++---------------------------------+---------------------------------+
+                                  ^  |
+                                  |  v
++-------------------------------------------------------------------+
+|                   ENJAMBRE DE AGENTES (>100)                      |
+| [UI/UX] [Android] [iOS] [Cross] [Backend] [QA] [Seguridad] [DevOps]|
++-------------------------------------------------------------------+
+```
+
+---
+
+## 2. Componentes Principales
+
+1. **Repositorio SSOT (`Reglas-ia/`):**
+   - Almacena el contrato global (`AGENTS.md`), políticas (`GOBERNANZA/`), registro de capacidades (`REGISTROS/`), la cola de trabajo (`task.md` / `list.md`) y el registro de auditoría (`logs.md`).
+2. **Orquestador Central (`Agente-Orquestador-Maestro`):**
+   - Sincroniza el estado de las tareas y garantiza exclusión mutua mediante el campo **Titular (Holder)** para que dos agentes nunca editen los mismos archivos simultáneamente.
+   - Emite eventos estructurados (`EVENTS_SCHEMA.md`) hacia la APK C2 y aplica los umbrales de `COST_GOVERNANCE.md`.
+3. **Enjambre Especializado (>100 Agentes):**
+   - Trabajan en feature branches aisladas, respetando estrictamente la sección **Alcance y Archivos a tocar** de cada tarea.
+   - Validación cruzada obligatoria mediante agentes de **Testing** y **Seguridad** antes de cualquier merge.
+4. **APK Móvil C2 (`APK MÓVIL/APK_SPEC.md`):**
+   - Interfaz Android segura para el supervisor humano. Permite auditar en tiempo real, destrabar bloqueos y aprobar decisiones Nivel C (`APPROVAL_MATRIX.md`).
+
+---
+
+## 3. Flujo de Ciclo de Vida de una Tarea
+
+1. **Creación:** Se registra una tarea en estado `Pendiente` sin Titular.
+2. **Reclamación (Lock):** Un agente compatible asigna su ID en `Titular (Holder)`, cambia estado a `En Progreso` y escribe `RECLAMÓ` en `logs.md`.
+3. **Ejecución y Verificación:** Desarrolla en rama `feature/*`, ejecuta linters, compilación, unit/UI tests, performance y escaneo de seguridad.
+4. **Incidencia o Decisión (Opcional):** Si falla >2 veces o requiere Nivel C, cambia a `Bloqueado`, notifica push a la APK C2 y espera respuesta humana.
+5. **Auditoría y Cierre:** QA + Seguridad aprueban el PR; el agente actualiza Nota de Traspaso, marca `Completado`, libera el Holder y registra `COMPLETÓ` en `logs.md`.
