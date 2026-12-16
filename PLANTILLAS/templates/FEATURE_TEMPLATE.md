@@ -1,6 +1,6 @@
 # ✨ Plantilla de Feature Mobile (`FEATURE_TEMPLATE.md`)
 
-Usa esta plantilla para especificar funcional y técnicamente una nueva funcionalidad antes de descomponerla en tareas atómicas en `task.md` / `list.md`.
+Usa esta plantilla para especificar funcional y técnicamente una nueva funcionalidad antes de descomponerla en **GitHub Issues** atómicos usando `.github/ISSUE_TEMPLATE/tarea_agente.md`.
 
 ---
 

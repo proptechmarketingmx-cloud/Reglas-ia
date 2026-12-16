@@ -1,4 +1,12 @@
-# 📋 Registro de Actividad y Auditoría de Agentes (Claim Log)
+> [!WARNING]
+> **ARCHIVO OBSOLETO (DEPRECATED) — PROHIBIDO EDITAR PARA NUEVAS AUDITORÍAS**
+> Para evitar conflictos de fusión (merge conflicts) entre más de 100 agentes trabajando en paralelo, el registro centralizado en `logs.md` ha sido reemplazado por **comentarios en GitHub Issues** y eventos estructurados en tiempo real (`COMUNICACIÓN/EVENTS_SCHEMA.md`).
+> - Registra tu avance, errores y **Nota de Traspaso** directamente como comentarios dentro del Issue asignado.
+> - Consulta `AGENTS.md` y `Readme.md` para el flujo vigente.
+
+---
+
+# 📋 [OBSOLETO] Registro de Actividad y Auditoría de Agentes (Archivo Histórico)
 
 *Instrucción para Agentes: Añade una nueva entrada estructurada al final de este archivo CADA VEZ que reclames, completes, pauses o falles en una tarea de `list.md`. Este formato está diseñado para ser parseado y visualizado en la Línea de Tiempo de Auditoría de la APK móvil.*
 

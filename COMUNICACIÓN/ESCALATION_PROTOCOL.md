@@ -22,7 +22,7 @@ Un agente **DEBE** detener su ejecución y escalar inmediatamente ante cualquier
 | Nivel | Responsable | Tiempo Máximo de Respuesta (SLA) | Canal |
 | :---: | :--- | :--- | :--- |
 | **L1** | Agente Especialista Par (`Arquitectura` / `Seguridad` / `DevOps`) | 10 min (automático) | Cola interna del Orquestador |
-| **L2** | `Agente-Orquestador-Maestro` | 2 min (enrutamiento y reasignación) | Evento `ESCALÓ` en `logs.md` |
+| **L2** | `Agente-Orquestador-Maestro` | 2 min (enrutamiento y reasignación) | Comentario `ESCALÓ` + etiqueta `bloqueado` en Issue |
 | **L3** | **Supervisor Humano (APK Móvil C2)** | 4h (Prioridad Alta) / 24h (Media-Baja) | Push Notification Crítica en APK |
 
 ---
@@ -32,11 +32,11 @@ Un agente **DEBE** detener su ejecución y escalar inmediatamente ante cualquier
 Cuando se dispare un escalamiento:
 
 1. **Detener cambios:** No realizar más modificaciones experimentales ni commits "a ciegas".
-2. **Registrar evidencia en `logs.md`:** Escribir la entrada con estado `FALLIDO` o `BLOQUEADO`, incluyendo error exacto y contexto técnico.
-3. **Actualizar `task.md` / `list.md`:**
-   - Cambiar **Estado** a `Bloqueado`.
-   - Documentar en **Nota de Traspaso** qué se intentó y por qué se descartó (`Intentado y descartado: ...`).
-   - En **Bloqueos / Intervención Humana Requerida**, formular la pregunta concreta o las opciones **A vs B** con recomendación fundamentada.
+2. **Registrar evidencia en el GitHub Issue:** Publicar un comentario con estado `FALLIDO` o `BLOQUEADO`, error exacto, stack trace y lo **"Intentado y descartado"**.
+3. **Actualizar estado y Nota de Traspaso en el Issue:**
+   - Cambiar la etiqueta del Issue a `bloqueado`.
+   - Incluir obligatoriamente los 3 campos de **Nota de Traspaso**: **Estado actual del entorno**, **Comandos exactos para continuar** y **Archivos bloqueados o en revisión**.
+   - Formular la pregunta concreta o las opciones **A vs B** con recomendación fundamentada para aprobación en la APK C2.
 4. **Emitir evento:** El Orquestador envía `TASK_BLOCKED` o `APPROVAL_REQUIRED` conforme a `EVENTS_SCHEMA.md`.
 5. **Esperar resolución:** Ningún otro agente puede reclamar ni forzar la tarea mientras siga marcada como `Bloqueado` sin autorización del Orquestador/Humano.
 

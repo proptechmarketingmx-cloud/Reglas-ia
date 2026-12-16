@@ -6,7 +6,7 @@ Define qué decisiones pueden ejecutar los agentes de forma autónoma y cuáles 
 
 ## 1. Niveles de Autoridad
 
-- **Nivel A (Autónomo):** El agente ejecuta, valida con CI/DoD y reporta en `logs.md`.
+- **Nivel A (Autónomo):** El agente ejecuta, valida con CI/DoD y comenta el resultado en el GitHub Issue.
 - **Nivel B (Revisión Multi-Agente):** Requiere PR aprobado por al menos **1 `Agente-Seguridad-Scanner`** y **1 `Agente-Testing`**.
 - **Nivel C (Human-in-the-Loop vía APK):** La ejecución se pausa en estado `Bloqueado` o `En Revisión` hasta recibir firma/aprobación humana en la APK móvil.
 
@@ -17,8 +17,8 @@ Define qué decisiones pueden ejecutar los agentes de forma autónoma y cuáles 
 | Acción / Cambio | Nivel | Aprobadores Requeridos | Evidencia Obligatoria |
 | :--- | :---: | :--- | :--- |
 | Implementación de UI/lógica dentro de alcance asignado | **A → B** | Agente QA + Agente Seguridad (en PR) | Tests ≥80%, linters, build limpio |
-| Corrección de bugs menores sin cambio de contrato | **B** | Agente QA + Agente Seguridad | Test de regresión + log en `logs.md` |
-| Refactorización de documentación o comentarios | **A** | Revisión automática de formato | Entry en `logs.md` |
+| Corrección de bugs menores sin cambio de contrato | **B** | Agente QA + Agente Seguridad | Test de regresión + comentario en Issue |
+| Refactorización de documentación o comentarios | **A** | Revisión automática de formato | Comentario en Issue |
 | Cambio de alcance (scope) de una tarea | **C** | **Supervisor Humano (APK)** | Justificación + impacto en tiempo/costo |
 | Decisión arquitectónica A/B (ej. Room vs SQLite, CoreData vs Realm) | **C** | **Supervisor Humano (APK)** | Comparativa Opción A, Opción B y recomendación |
 | Cambio en flujos de navegación críticos o pantallas de autenticación | **C** | **Supervisor Humano (APK)** | Mockup/flujo + impacto UX |

@@ -6,7 +6,7 @@ Define los requisitos funcionales, técnicos y de seguridad de la aplicación An
 
 ## 1. Propósito de la APK C2
 
-La APK Móvil es el **Plano de Control (Human-in-the-Loop)** del ecosistema **Proptech Marketing MX**. No ejecuta código de desarrollo directamente; consume el estado sincronizado del Orquestador (`task.md`/`list.md`, `logs.md` y eventos de `EVENTS_SCHEMA.md`) para dar visibilidad total y control de aprobaciones desde cualquier dispositivo Android autorizado.
+La APK Móvil es el **Plano de Control (Human-in-the-Loop)** del ecosistema **Proptech Marketing MX**. No ejecuta código de desarrollo directamente; consume el estado sincronizado del Orquestador (**GitHub Issues**, comentarios/webhooks y eventos de `EVENTS_SCHEMA.md`) para dar visibilidad total y control de aprobaciones desde cualquier dispositivo Android autorizado.
 
 ---
 
@@ -15,9 +15,9 @@ La APK Móvil es el **Plano de Control (Human-in-the-Loop)** del ecosistema **Pr
 | Pantalla | Función Principal | Fuente de Datos |
 | :--- | :--- | :--- |
 | **1. Dashboard de Salud del Enjambre** | Agentes activos vs en espera, tareas por estado, alertas críticas, consumo de presupuesto (`COST_GOVERNANCE.md`) | `SWARM_HEARTBEAT`, métricas del Orquestador |
-| **2. Tablero de Cola de Tareas** | Lista filtrable por estado (`Pendiente`, `En Progreso`, `Bloqueado`, `En Revisión`, `Completado`), prioridad y Titular (Holder 🔒) | `task.md` / `list.md` vía API |
+| **2. Tablero de Cola de Tareas** | Lista filtrable por etiqueta (`pendiente`, `en-progreso`, `bloqueado`, `en-revision`, `completado`), prioridad y Titular (Assignee 🔒) | GitHub Issues vía API/Webhooks |
 | **3. Centro de Aprobaciones (HITL)** | Bandeja de solicitudes Nivel C (decisiones A/B, cambios de alcance, SDKs de pago, releases a producción) con botones **Aprobar / Rechazar / Comentar** | `APPROVAL_REQUIRED`, `TASK_BLOCKED` |
-| **4. Línea de Tiempo de Auditoría** | Feed cronológico parseado en vivo con filtros por Agente, Tarea o Estado (`VERIFICADO`, `FALLIDO`) | `logs.md` / stream de eventos |
+| **4. Línea de Tiempo de Auditoría** | Feed cronológico en vivo con filtros por Agente, Issue o Estado (`VERIFICADO`, `FALLIDO`) | Comentarios de Issues / stream de eventos |
 | **5. Detalle de Tarea y Traspaso** | Checklist de DoD, archivos en alcance, Nota de Traspaso, stack trace de bloqueos y botón de Reasignar/Reintentar | Orquestador + Git metadata |
 
 ---

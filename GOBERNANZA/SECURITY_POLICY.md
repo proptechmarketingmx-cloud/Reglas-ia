@@ -6,7 +6,7 @@ Esta política establece los controles de seguridad obligatorios para todas las 
 
 ## 1. Reglas de Tolerancia Cero (Bloqueantes)
 
-Cualquier violación de los siguientes puntos **bloquea inmediatamente** el Pull Request y dispara una alerta en `logs.md`:
+Cualquier violación de los siguientes puntos **bloquea inmediatamente** el Pull Request, añade la etiqueta `bloqueado` en el Issue y dispara una alerta hacia la APK C2:
 
 1. **Cero secretos hardcodeados:** Prohibido incluir API keys, contraseñas, tokens JWT, secretos OAuth, URLs privadas o certificados privados en el código fuente, `strings.xml`, `Info.plist` o archivos `.env` versionados.
 2. **Cero almacenamiento sensible en texto plano:** Prohibido guardar tokens, PII o datos financieros en `SharedPreferences`, `UserDefaults`, SQLite sin cifrar o archivos temporales externos.

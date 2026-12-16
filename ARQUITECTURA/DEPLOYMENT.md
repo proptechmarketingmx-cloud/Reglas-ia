@@ -44,5 +44,5 @@ Documenta cómo desplegar, configurar y mantener operativos los componentes del 
 ## 4. Monitoreo, Respaldos y Rollback
 
 - **Observabilidad:** Alertar si el Orquestador deja de emitir `SWARM_HEARTBEAT` por > 2 minutos o si la cola de notificaciones `CRITICAL` acumula fallos de entrega.
-- **Respaldos:** El historial del repositorio Git (`task.md`/`list.md`, `logs.md`, `GOBERNANZA/`) actúa como respaldo versionado; mantener réplica espejo (mirror) diaria.
-- **Rollback:** En caso de regresión tras desplegar el Orquestador, revertir inmediatamente a la imagen/tag anterior estable preservando el estado de `task.md` y `logs.md`, y notificar a los supervisores en la APK C2.
+- **Respaldos:** El historial del repositorio Git (`AGENTS.md`, `GOBERNANZA/`) junto con el respaldo exportado de **GitHub Issues** y sus eventos actúan como respaldo versionado; mantener réplica espejo (mirror) diaria.
+- **Rollback:** En caso de regresión tras desplegar el Orquestador, revertir inmediatamente a la imagen/tag anterior estable preservando los locks (`assignees`) y comentarios activos en GitHub Issues, y notificar a los supervisores en la APK C2.

@@ -1,12 +1,12 @@
 # 📡 Esquema de Eventos y Mensajería (`EVENTS_SCHEMA.md`)
 
-Este documento define el contrato de eventos entre el enjambre de agentes, el archivo `logs.md`, el Orquestador Central y la **APK Móvil de Control y Mando (C2)**.
+Este documento define el contrato de eventos entre el enjambre de agentes, los comentarios de **GitHub Issues**, el Orquestador Central y la **APK Móvil de Control y Mando (C2)**.
 
 ---
 
-## 1. Formato Canónico en `logs.md`
+## 1. Formato Canónico en Comentarios de GitHub Issues
 
-Toda transición de estado en repositorio debe añadir una línea al final de `logs.md` con este formato exacto:
+Toda transición de estado en un Issue debe publicarse como comentario estructurado con este formato exacto (evitando editar archivos centralizados):
 
 ```text
 - `[YYYY-MM-DD HH:MM:SS] | <ID_AGENTE> | <ACCIÓN> | <ID_TAREA> | <ESTADO_VALIDACIÓN> | <RESUMEN>`
@@ -77,5 +77,5 @@ Cuando el Orquestador procesa cambios o alertas, emite un payload JSON estructur
 ## 4. Reglas de Integridad de Eventos
 
 - Todo evento debe incluir `event_id` único e idempotente para evitar notificaciones duplicadas en la APK.
-- Prohibido incluir secretos, tokens o datos personales (PII) de usuarios finales dentro de `payload.summary` o `logs.md`.
+- Prohibido incluir secretos, tokens o datos personales (PII) de usuarios finales dentro de `payload.summary` o en comentarios de Issues.
 - Los eventos `CRITICAL` deben persistirse en cola duradera con reintento exponencial hasta confirmar entrega (`ACK`) por la APK o dashboard C2.

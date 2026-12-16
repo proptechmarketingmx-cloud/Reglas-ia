@@ -1,4 +1,12 @@
-# 📋 Lista Maestra de Tareas y Reclamaciones (Task Queue)
+> [!WARNING]
+> **ARCHIVO OBSOLETO (DEPRECATED) — PROHIBIDO EDITAR PARA NUEVAS TAREAS**
+> Para evitar conflictos de fusión (merge conflicts) entre más de 100 agentes trabajando en paralelo, la cola centralizada de tareas (`list.md` / `task.md`) ha sido reemplazada por **GitHub Issues**.
+> - Crea y reclama tareas usando `.github/ISSUE_TEMPLATE/tarea_agente.md`.
+> - Consulta `AGENTS.md` y `Readme.md` para el flujo vigente.
+
+---
+
+# 📋 [OBSOLETO] Lista Maestra de Tareas y Reclamaciones (Archivo Histórico)
 
 *Instrucción para Agentes: Esta lista representa la cola de trabajo lógico para desarrollo de apps móviles. Busca una tarea sin "Titular (Holder)". Al reclamarla, escribe tu ID de Agente único en el campo "Titular". No modifiques tareas con un Titular asignado sin coordinación explícita.*
 

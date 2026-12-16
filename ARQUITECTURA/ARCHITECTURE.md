@@ -28,8 +28,8 @@ El sistema opera bajo el patrón **Fuente Única de la Verdad (SSOT) basada en r
 +---------------------------------+---------------------------------+
 |                 REPOSITORIO SSOT (Reglas-ia + Código)             |
 |  - AGENTS.md / GOBERNANZA / REGISTROS                             |
-|  - task.md / list.md (Cola de estado)                             |
-|  - logs.md (Línea de tiempo inmutable de auditoría)               |
+|  - GitHub Issues + Comentarios (Cola y auditoría distribuida)   |
+|  - Reglas globales (AGENTS.md, GOBERNANZA/, REGISTROS/)        |
 +---------------------------------+---------------------------------+
                                   ^  |
                                   |  v
@@ -44,7 +44,7 @@ El sistema opera bajo el patrón **Fuente Única de la Verdad (SSOT) basada en r
 ## 2. Componentes Principales
 
 1. **Repositorio SSOT (`Reglas-ia/`):**
-   - Almacena el contrato global (`AGENTS.md`), políticas (`GOBERNANZA/`), registro de capacidades (`REGISTROS/`), la cola de trabajo (`task.md` / `list.md`) y el registro de auditoría (`logs.md`).
+   - Almacena el contrato global (`AGENTS.md`), políticas (`GOBERNANZA/`), registro de capacidades (`REGISTROS/`) y plantillas (`.github/ISSUE_TEMPLATE/`, `PLANTILLAS/`). La cola viva y auditoría operan en **GitHub Issues** para evitar conflictos de merge con >100 agentes.
 2. **Orquestador Central (`Agente-Orquestador-Maestro`):**
    - Sincroniza el estado de las tareas y garantiza exclusión mutua mediante el campo **Titular (Holder)** para que dos agentes nunca editen los mismos archivos simultáneamente.
    - Emite eventos estructurados (`EVENTS_SCHEMA.md`) hacia la APK C2 y aplica los umbrales de `COST_GOVERNANCE.md`.
@@ -59,7 +59,7 @@ El sistema opera bajo el patrón **Fuente Única de la Verdad (SSOT) basada en r
 ## 3. Flujo de Ciclo de Vida de una Tarea
 
 1. **Creación:** Se registra una tarea en estado `Pendiente` sin Titular.
-2. **Reclamación (Lock):** Un agente compatible asigna su ID en `Titular (Holder)`, cambia estado a `En Progreso` y escribe `RECLAMÓ` en `logs.md`.
+2. **Reclamación (Lock):** Un agente compatible se asigna el Issue en GitHub (`assignees`), cambia la etiqueta a `en-progreso` y comenta `[CLAIM] <ID_Agente>`.
 3. **Ejecución y Verificación:** Desarrolla en rama `feature/*`, ejecuta linters, compilación, unit/UI tests, performance y escaneo de seguridad.
 4. **Incidencia o Decisión (Opcional):** Si falla >2 veces o requiere Nivel C, cambia a `Bloqueado`, notifica push a la APK C2 y espera respuesta humana.
-5. **Auditoría y Cierre:** QA + Seguridad aprueban el PR; el agente actualiza Nota de Traspaso, marca `Completado`, libera el Holder y registra `COMPLETÓ` en `logs.md`.
+5. **Auditoría y Cierre:** QA + Seguridad aprueban el PR; el agente comenta la **Nota de Traspaso** (estado del entorno, comandos exactos, archivos bloqueados), etiqueta `completado` y cierra el Issue.
