@@ -8,7 +8,7 @@ Esta política establece los controles de seguridad obligatorios para todas las 
 
 Cualquier violación de los siguientes puntos **bloquea inmediatamente** el Pull Request, añade la etiqueta `bloqueado` en el Issue y dispara una alerta hacia la APK C2:
 
-1. **Cero secretos hardcodeados:** Prohibido incluir API keys, contraseñas, tokens JWT, secretos OAuth, URLs privadas o certificados privados en el código fuente, `strings.xml`, `Info.plist` o archivos `.env` versionados.
+1. **Cero secretos hardcodeados:** Prohibido incluir API keys, contraseñas, tokens JWT, secretos OAuth, URLs privadas o certificados privados en el código fuente, `strings.xml`, `Info.plist` o archivos `.env` versionados. Usar `react-native-config`, `flutter_dotenv` (no versionado), variables de entorno de Xcode/Android Studio y almacenamiento seguro en Keystore/Keychain.
 2. **Cero almacenamiento sensible en texto plano:** Prohibido guardar tokens, PII o datos financieros en `SharedPreferences`, `UserDefaults`, SQLite sin cifrar o archivos temporales externos.
 3. **Cero comunicaciones sin cifrar:** Prohibido el tráfico HTTP en texto plano (`usesCleartextTraffic=false` en Android y App Transport Security estricto en iOS).
 
@@ -30,7 +30,7 @@ Cualquier violación de los siguientes puntos **bloquea inmediatamente** el Pull
 
 ### M7: Protecciones Binarias Insuficientes
 - Habilitar **R8 / ProGuard** (`isMinifyEnabled = true`, `isShrinkResources = true`) en builds release de Android.
-- Eliminar logs de depuración (`Log.d`, `print`, `console.log`) en variantes de producción.
+- Eliminar `console.log`, `print`, `Log.d` y cualquier traza con datos sensibles o PII en variantes de producción; usar librerías de logging seguras y sanitizadas por entorno (`os.Logger`, Timber con R8, `react-native-logs`).
 - Detectar entornos comprometidos (root / jailbreak / debugger activo) en módulos financieros o de administración (incluyendo la APK C2).
 
 ### M9: Almacenamiento Inseguro de Datos

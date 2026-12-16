@@ -19,7 +19,8 @@ Este documento define las herramientas, lenguajes, frameworks, linters y servici
 
 | Capacidad | Android | iOS | Cross-Platform | Regla de Uso |
 | :--- | :--- | :--- | :--- | :--- |
-| **Secretos / Tokens** | Android Keystore + EncryptedSharedPreferences | iOS Keychain Services | `flutter_secure_storage` / `react-native-keychain` | **Obligatorio** para credenciales y tokens |
+| **Secretos / Tokens / Env** | Android Keystore + EncryptedSharedPreferences + `local.properties` | iOS Keychain + `.xcconfig` / env Xcode | `flutter_dotenv` + `flutter_secure_storage` / `react-native-config` + `react-native-keychain` | **Obligatorio**; nunca hardcodear API keys |
+| **Logging Seguro** | Timber (solo debug, stripped en R8) | `os.Logger` (con `privacy: .private`) | `logger` (nivel controlado) / `react-native-logs` | Prohibido `console.log`/`print` con PII/tokens en prod |
 | **Base de Datos Local** | Room (con SQLCipher si hay PII) | SwiftData / CoreData (FileProtection) | Drift / WatermelonDB encriptado | Requiere decisión arquitectónica en tareas nuevas |
 | **Cliente HTTP** | Retrofit + OkHttp | URLSession + Alamofire (si aplica) | Dio / Axios + Fetch wrapper | **Certificate Pinning obligatorio** |
 | **Autenticación Biométrica** | `androidx.biometric.BiometricPrompt` | `LocalAuthentication` (`LAContext`) | Wrapper nativo auditado | Siempre con fallback a PIN/patrón |
@@ -31,10 +32,10 @@ Este documento define las herramientas, lenguajes, frameworks, linters y servici
 
 Todo código debe pasar sin errores ni warnings antes de marcarse como hecho:
 
-- **Android / Kotlin:** `ktlint` (linter) y `ktfmt` (formateo) + Android Lint.
-- **iOS / Swift:** `swiftlint` (linter) y `swiftformat` (formateo).
-- **Flutter / Dart:** `dart analyze` y `dart format --set-exit-if-changed`.
-- **React Native / TS:** `eslint` + `prettier` + `tsc --noEmit`.
+- **Android / Kotlin:** `ktlint` (linter), `ktfmt` (formateo), Android Lint y `./gradlew assembleDebug` (compilación).
+- **iOS / Swift:** `swiftlint` (linter), `swiftformat` (formateo) y `xcodebuild build-for-testing` (compilación).
+- **Flutter / Dart:** `flutter analyze` (`dart analyze`), `dart format --set-exit-if-changed` y `flutter build` / `flutter test`.
+- **React Native / TS:** `eslint` + `prettier` + `tsc --noEmit`, `npx expo run:ios --no-build` / compilación nativa, y `detox` para E2E.
 
 ---
 

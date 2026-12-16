@@ -45,8 +45,8 @@ El sistema opera bajo el patrón **Fuente Única de la Verdad (SSOT) basada en r
 
 1. **Repositorio SSOT (`Reglas-ia/`):**
    - Almacena el contrato global (`AGENTS.md`), políticas (`GOBERNANZA/`), registro de capacidades (`REGISTROS/`) y plantillas (`.github/ISSUE_TEMPLATE/`, `PLANTILLAS/`). La cola viva y auditoría operan en **GitHub Issues** para evitar conflictos de merge con >100 agentes.
-2. **Orquestador Central (`Agente-Orquestador-Maestro`):**
-   - Sincroniza el estado de las tareas y garantiza exclusión mutua mediante el campo **Titular (Holder)** para que dos agentes nunca editen los mismos archivos simultáneamente.
+2. **Orquestador Central (`Agente-Orquestador-Maestro` / `ORCHESTRATOR.md`):**
+   - Opera bajo el patrón **Maestro–Trabajador**: descompone requerimientos en Issues atómicos con **Especialidad Requerida**, garantiza exclusión mutua vía `gh api` (`assignees` + `holder:<agent-id>`) y evita que dos agentes editen los mismos archivos simultáneamente.
    - Emite eventos estructurados (`EVENTS_SCHEMA.md`) hacia la APK C2 y aplica los umbrales de `COST_GOVERNANCE.md`.
 3. **Enjambre Especializado (>100 Agentes):**
    - Trabajan en feature branches aisladas, respetando estrictamente la sección **Alcance y Archivos a tocar** de cada tarea.
@@ -58,8 +58,8 @@ El sistema opera bajo el patrón **Fuente Única de la Verdad (SSOT) basada en r
 
 ## 3. Flujo de Ciclo de Vida de una Tarea
 
-1. **Creación:** Se registra una tarea en estado `Pendiente` sin Titular.
-2. **Reclamación (Lock):** Un agente compatible se asigna el Issue en GitHub (`assignees`), cambia la etiqueta a `en-progreso` y comenta `[CLAIM] <ID_Agente>`.
-3. **Ejecución y Verificación:** Desarrolla en rama `feature/*`, ejecuta linters, compilación, unit/UI tests, performance y escaneo de seguridad.
-4. **Incidencia o Decisión (Opcional):** Si falla >2 veces o requiere Nivel C, cambia a `Bloqueado`, notifica push a la APK C2 y espera respuesta humana.
-5. **Auditoría y Cierre:** QA + Seguridad aprueban el PR; el agente comenta la **Nota de Traspaso** (estado del entorno, comandos exactos, archivos bloqueados), etiqueta `completado` y cierra el Issue.
+1. **Creación:** El Orquestador crea un GitHub Issue con etiqueta `status:available` y `specialty:<tipo>`, sin titular.
+2. **Reclamación (Lock):** Un agente cuya especialidad coincida se asigna el Issue vía `gh api` (`assignees`), cambia etiquetas (`status:available` → `status:in-progress` + `holder:<agent-id>`) y comenta `[CLAIM] <Nombre_Agente> / Session #<ID_Sesión>`.
+3. **Ejecución y Verificación:** Desarrolla en rama `feature/*`, ejecuta linters, validación de compilación, pruebas locales, performance y escaneo de seguridad.
+4. **Incidencia o Decisión (Opcional):** Si falla >2 veces o requiere Nivel C, etiqueta `status:blocked`, notifica push a la APK C2 y espera respuesta humana.
+5. **Auditoría y Cierre:** QA + Seguridad aprueban el PR; el agente comenta la **Nota de Traspaso** (estado del entorno, comandos exactos, archivos bloqueados), etiqueta `status:done` y cierra el Issue.

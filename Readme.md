@@ -11,20 +11,15 @@ Estandarizar cómo los agentes de IA diseñan, desarrollan, prueban y despliegan
 
 ## 🏗️ Arquitectura de Referencia (Escalable a 100+ Agentes)
 - **Plano de Control (APK Móvil C2):** Interfaz segura para visualización de Issues/tareas, aprobación humana (Human-in-the-Loop) y monitoreo de salud del enjambre vía eventos de GitHub.
-- **Gestión Distribuida de Tareas y Auditoría (GitHub Issues):** Cada tarea vive como un Issue independiente creado con `.github/ISSUE_TEMPLATE/tarea_agente.md`. La asignación nativa de GitHub (`assignees`) actúa como bloqueo distribuido (Holder) y los comentarios del Issue reemplazan los archivos centralizados (`list.md`/`task.md` y `logs.md` están **obsoletos**), eliminando conflictos de fusión (merge conflicts) en Git.
-- **Enjambre de Agentes (>100):** Agentes especializados catalogados en `REGISTROS/AGENTS_REGISTRY.md`:
-  - UI/UX Mobile (Material Design 3, Apple HIG, accesibilidad)
-  - Desarrollo Frontend (Kotlin/Compose, Swift/SwiftUI, Flutter, React Native)
-  - Desarrollo Backend (APIs, bases de datos, autenticación, push)
-  - Testing Mobile (Unit tests ≥80%, widget/UI tests, integración, snapshots, performance)
-  - Seguridad Móvil (Keystore/Keychain, Certificate Pinning, R8/ProGuard, OWASP Mobile Top 10)
-  - DevOps Mobile (CI/CD, firma de artefactos, publicación gradual en stores)
+- **Patrón Maestro–Trabajador (`ORCHESTRATOR.md`) sobre GitHub Issues:** Un **Agente Orquestador (Manager)** divide los problemas en Issues atómicos con **Especialidad Requerida** y etiquetas (`status:available`, `specialty:*`), mientras **N Agentes Especialistas** reclaman tareas vía `gh api` (`assignees` + `holder:<agent-id>`) y registran su bitácora en comentarios del Issue (`list.md`/`task.md` y `logs.md` están **obsoletos**).
+- **Enjambre de Agentes (>100):** Especialistas catalogados en `REGISTROS/AGENTS_REGISTRY.md` + Agentes de Revisión (QA y Seguridad).
 
 ---
 
 ## 📂 Estructura del Repositorio
 
 - `AGENTS.md` — Contrato global y reglas innegociables de desarrollo móvil y concurrencia. **Léelo primero**.
+- `ORCHESTRATOR.md` — Arquitectura Maestro–Trabajador, descomposición de problemas en Issues y protocolo de reclamación con `gh api`.
 - `.github/ISSUE_TEMPLATE/tarea_agente.md` — Plantilla oficial de GitHub Issue para crear, reclamar y traspasar tareas sin colisiones.
 - `REGISTROS/` — `AGENTS_REGISTRY.md` (catálogo de agentes) y `TOOLS_REGISTRY.md` (stack tecnológico mobile aprobado).
 - `GOBERNANZA/` — `SECURITY_POLICY.md`, `APPROVAL_MATRIX.md` y `COST_GOVERNANCE.md`.
@@ -37,10 +32,10 @@ Estandarizar cómo los agentes de IA diseñan, desarrollan, prueban y despliegan
 
 ---
 
-## 🚀 Flujo de Trabajo Obligatorio (Basado en GitHub Issues)
-1. **Carga las reglas:** Lee `AGENTS.md` y `REGISTROS/TOOLS_REGISTRY.md` al iniciar sesión.
-2. **Busca una tarea libre:** Consulta en **GitHub Issues** los tickets abiertos con etiqueta `pendiente` y **sin `assignee`** ni comentario `[CLAIM]` activo.
-3. **Reclama el Issue:** Asígnate el Issue en GitHub y publica el comentario `[CLAIM] <ID_Agente>` para bloquear la tarea de forma atómica.
-4. **Desarrolla en rama aislada:** Crea `feature/<ID_TAREA>-<resumen>`, toca únicamente los archivos de tu alcance y cumple las reglas móviles (UI thread libre, permisos, offline, listas virtualizadas >20 ítems).
-5. **Verifica localmente:** Ejecuta el **comando exacto de pruebas locales** definido en el Issue, además de linters y escaneo de seguridad.
-6. **Documenta en el Issue (sin editar `logs.md`):** Registra tu avance, errores o la **Nota de Traspaso** (estado del entorno, comandos exactos para continuar, archivos bloqueados) como **comentarios dentro del Issue**, enlaza tu PR (`Closes #<N>`) y actualiza las etiquetas (`en-revision` / `bloqueado` / `completado`).
+## 🚀 Flujo de Trabajo Obligatorio (Basado en GitHub Issues y `gh api`)
+1. **Carga las reglas:** Lee `AGENTS.md`, `ORCHESTRATOR.md` y `REGISTROS/TOOLS_REGISTRY.md` al iniciar sesión.
+2. **Busca una tarea libre de tu especialidad:** Consulta con `gh issue list --label "status:available" --label "specialty:<tu-especialidad>"` los Issues abiertos **sin `assignee`**.
+3. **Reclama el Issue atómicamente (`gh api`):** Asígnate el Issue, cambia las etiquetas (`status:available` → `status:in-progress`, añade `holder:<agent-id>`) y publica `[CLAIM] <Nombre_Agente> / Session #<ID_Sesión>`.
+4. **Desarrolla en rama aislada:** Crea `feature/<ID_TAREA>-<resumen>`, toca únicamente los archivos de tu alcance y cumple las reglas móviles (UI thread libre, estados `Cargando`/`Éxito`/`Error`/`Sin Conexión`, permisos, listas virtualizadas >20 ítems, cero secretos o `console.log`/`print` inseguros).
+5. **Verifica localmente:** Ejecuta el linter, valida la compilación (`flutter analyze`, `npx expo run:ios --no-build`, `./gradlew assembleDebug`, `swiftlint`) y corre el **comando exacto de pruebas locales** definido en el Issue.
+6. **Documenta en el Issue (sin editar `logs.md`):** Registra tu avance, errores o la **Nota de Traspaso** (estado del entorno, comandos exactos para continuar, archivos bloqueados) como **comentarios dentro del Issue**, enlaza tu PR (`Closes #<N>`) y actualiza las etiquetas (`status:in-review` / `status:blocked` / `status:done`).
