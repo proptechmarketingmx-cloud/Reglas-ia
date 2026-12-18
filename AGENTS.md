@@ -1,12 +1,18 @@
-# Convenciones y Límites para Agentes
-## Convenciones de Código
-- Usa nombres de variables descriptivos en inglés (o español, según el proyecto).
-- Escribe pruebas unitarias para cada nueva función.
+# Instrucciones para Agentes de IA
 
-## Límites y Restricciones
-- NO modifiques archivos de configuración (.env, CI/CD) sin permiso explícito.
-- NO expongas claves o secretos en el código.
-- NO asumas dependencias; verifica `package.json` o `requirements.txt` primero.
+## Convenciones
+- **Arquitectura**: Seguir Clean Architecture o MVVM según el stack móvil definido.
+- **Nomenclatura**: `camelCase` para variables/funciones, `PascalCase` para clases/componentes.
+- **Tipado**: Usar tipado estricto. Evitar `any` o tipos dinámicos sin justificación.
 
-## Herramientas Permitidas
-- Búsqueda en web, lectura de archivos, ejecución de terminal (solo comandos de lectura o tests).
+## Comandos de Referencia
+- Linting: `npm run lint` / `flutter analyze`
+- Pruebas: `npm run test` / `flutter test`
+- Build: `npm run build:ios` / `flutter build apk`
+
+## Límites y Prohibiciones
+- ❌ NO hardcodear secrets, API keys o tokens (usar variables de entorno).
+- ❌ NO modificar archivos de CI/CD o configuración de build sin aprobación explícita.
+- ❌ NO ignorar warnings del compilador o linter.
+- ❌ NO generar código deprecado o de versiones anteriores del framework.
+- ✅ SIEMPRE incluir manejo de errores y estados de carga en la UI.

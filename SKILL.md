@@ -1,10 +1,11 @@
-# Plantilla de Habilidad (Skill)
-**Nombre:** [Ej. Generar_API_REST]
-**Propósito:** [Ej. Crear endpoints CRUD estandarizados]
-**Cuándo usar:** Cuando se solicite crear una nueva entidad de datos.
+# Habilidad: Creación de Componente Móvil
 
-**Pasos a seguir:**
-1. Crear el modelo de datos en `models/`.
-2. Generar el controlador con validaciones en `controllers/`.
-3. Añadir las rutas en `routes/`.
-4. Escribir prueba unitaria básica.
+## Cuándo usarla
+Cuando se solicite crear una nueva pantalla, vista o componente reutilizable para la aplicación móvil.
+
+## Pasos a seguir
+1. **Definir Contrato**: Identificar y declarar las props, parámetros o estado inicial requerido.
+2. **Generar Código**: Escribir el componente con tipado estricto, siguiendo las convenciones de `AGENTS.md`.
+3. **Manejo de Estados**: Incluir estados de carga (loading), éxito y error (ej. try/catch en llamadas asíncronas).
+4. **Pruebas**: Generar un archivo de prueba unitaria básico para el componente.
+5. **Exportar**: Actualizar el archivo `index.ts` o `barrel file` correspondiente para su exportación limpia.

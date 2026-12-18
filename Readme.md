@@ -1,16 +1,17 @@
-# 🤖 Plantilla de Reglas para IA
+# Plantilla Base para Proyectos Móviles con IA
 
-Este repositorio contiene la configuración base para guiar a agentes de IA en el desarrollo de software, asegurando consistencia, calidad y control humano.
+Repositorio base estandarizado para el desarrollo de aplicaciones móviles (iOS, Android o Cross-platform como Flutter/React Native), integrado con reglas de orquestación para agentes de IA.
 
-## 📂 Estructura
-- `CLAUDE.md` / `.cursorrules`: Instrucciones de comportamiento general.
-- `AGENTS.md`: Convenciones de código y límites.
-- `Orchestrator.md`: Flujo de trabajo y reglas de aprobación.
-- `SKILL.md`: Plantilla para definir habilidades reutilizables.
-- `Task.md`: Seguimiento de tareas y criterios de aceptación.
-- `AI_GUIDELINES.md`: Guía de implementación.
+## Instalación
+1. Clonar el repositorio: `git clone <url>`
+2. Copiar variables de entorno: `cp .env.example .env`
+3. Instalar dependencias del proyecto móvil (ej. `npm install`, `flutter pub get` o `pod install`).
 
-## 🚀 Cómo empezar
-1. Clona o copia estos archivos a tu proyecto.
-2. Adapta las reglas a tu stack tecnológico.
-3. Invoca a tu asistente de IA haciendo referencia a `CLAUDE.md`.
+## Uso
+- Este repositorio actúa como plantilla inicial. Copia su estructura y archivos de reglas (`AGENTS.md`, `Orchestrator.md`, etc.) a tu nuevo proyecto móvil.
+- Los agentes de IA deben leer `AGENTS.md` antes de generar código.
+
+## Estructura Base Esperada
+- `/src` o `/lib`: Código fuente (componentes, servicios, modelos).
+- `/tests`: Pruebas unitarias y de integración.
+- `/.github/workflows`: Pipelines de CI/CD.
