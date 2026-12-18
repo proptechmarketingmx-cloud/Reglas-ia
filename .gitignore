@@ -1,16 +1,22 @@
-# Entorno y secretos
-.env
-.env.local
-*.pem
-credentials.json
+# --- AGREGAR A TU .gitignore ACTUAL ---
 
-# Carpetas de agentes y caché
-.cursor/
-.claude/
-__pycache__/
-node_modules/
-.DS_Store
+# iOS
+ios/Pods/
+ios/build/
+*.xcworkspace
+xcuserdata/
 
-# Archivos de trabajo temporal
-*.log
-temp/
+# Android
+android/.gradle/
+android/build/
+android/app/release/
+*.keystore
+*.jks
+
+# Flutter / React Native
+build/
+.dart_tool/
+.packages
+*.apk
+*.aab
+*.ipa
