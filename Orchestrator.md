@@ -1,0 +1,1 @@
+son las reglas del orquestador: cómo delega, con qué prioridades, cuándo detenerse y cuándo pedir aprobación humana.

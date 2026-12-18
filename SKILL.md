@@ -1,0 +1,1 @@
+describe una habilidad concreta, cuándo usarla y los pasos a seguir.

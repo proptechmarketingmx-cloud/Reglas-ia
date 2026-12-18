@@ -1,0 +1,1 @@
+son las tareas actuales, con los objetivos, alcances, estados y criterios de terminado.
